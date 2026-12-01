@@ -39,11 +39,11 @@ EXPERIMENT = 'Planar undulator'
 LAB_FRAME_METHODS_O2 = {
     'Boris': Boris,
     'Vay': Vay,
-    'Higuera-Cary': Higuera,
+    'Higuera–Cary': Higuera,
 }
 GORDON_METHODS_O2 = {
-    'Gordon-Hafizi (quadratic)': GordonQuadraticLab,
-    'Gordon-Hafizi (exact)': GordonExactLab,
+    'Gordon–Hafizi (quadratic)': GordonQuadraticLab,
+    'Gordon–Hafizi (exact)': GordonExactLab,
 }
 
 # Fourth-order counterparts. The display names match the
@@ -52,11 +52,11 @@ GORDON_METHODS_O2 = {
 LAB_FRAME_METHODS_O4 = {
     'Boris': BorisOrderFour,
     'Vay': VayOrderFour,
-    'Higuera-Cary': HigueraOrderFour,
+    'Higuera–Cary': HigueraOrderFour,
 }
 GORDON_METHODS_O4 = {
-    'Gordon-Hafizi (quadratic)': GordonQuadraticLabOrderFour,
-    'Gordon-Hafizi (exact)': GordonExactLabOrderFour,
+    'Gordon–Hafizi (quadratic)': GordonQuadraticLabOrderFour,
+    'Gordon–Hafizi (exact)': GordonExactLabOrderFour,
 }
 
 # One entry per figure column: label, method sets, nominal order, step counts.

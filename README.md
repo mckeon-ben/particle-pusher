@@ -26,7 +26,7 @@ quantities are in natural units with *c* = 1.
 
 ## Installation
 
-`particle-pushers` needs Python 3.9 or later, NumPy, SciPy and matplotlib:
+`particle-pushers` needs Python 3.9 or later, NumPy and SciPy:
 
 ```bash
 git clone https://github.com/mckeon-ben/particle-pushers.git
@@ -35,9 +35,10 @@ pip install .
 ```
 
 Use `pip install -e .` instead to work on the code in place. The
-scripts in `examples/` need nothing more by default; only the optional
-`--thesis` and `--journal` figure layouts of `plotting.py` need a LaTeX
-installation; see [Examples](#examples).
+simulation scripts in `examples/` need nothing more. Drawing the
+figures needs matplotlib, which `pip install '.[examples]'` adds, and
+only the optional `--thesis` and `--journal` layouts of `plotting.py`
+need a LaTeX installation. See [Examples](#examples).
 
 ## Quick start
 

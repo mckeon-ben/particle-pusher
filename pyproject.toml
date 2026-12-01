@@ -8,7 +8,6 @@ version = "1.0.0"
 dependencies = [
   "numpy",
   "scipy",
-  "matplotlib",
 ]
 requires-python = ">=3.9"
 authors = [
@@ -18,6 +17,11 @@ description = "A suite of relativistic charged-particle integrators."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
+
+[project.optional-dependencies]
+examples = [
+  "matplotlib",
+]
 
 [project.urls]
 Repository = "https://github.com/mckeon-ben/particle-pushers"

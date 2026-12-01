@@ -140,9 +140,9 @@ def use_layout(name):
 STYLES = {
     'Boris': ('-', 'o'),
     'Vay': ('-', 's'),
-    'Higuera-Cary': ('-', '^'),
-    'Gordon-Hafizi (quadratic)': ('-', 'v'),
-    'Gordon-Hafizi (exact)': ('-', 'D'),
+    'Higuera–Cary': ('-', '^'),
+    'Gordon–Hafizi (quadratic)': ('-', 'v'),
+    'Gordon–Hafizi (exact)': ('-', 'D'),
 }
 
 # Okabe-Ito colorblind-safe palette.
@@ -155,9 +155,59 @@ PALETTE = [
     '#56B4E9',  # sky blue
 ]
 
-FALLBACK_MARKERS = ['o', 's', '^', 'D', 'v', 'P', 'X', '*', '<', '>']
+# Disjoint from the markers STYLES assigns, so a method this file does
+# not know cannot be drawn with a known method's marker.
+FALLBACK_MARKERS = ['P', 'X', '*', '<', '>']
 
 SECTORS = [('x', 'position'), ('u', 'velocity')]
+
+# Where a parameter box sits, as a corner of the panel and the
+# direction it is offset in. BOX_GAP sets how far.
+BOX_CORNERS = {
+    'top left': {'xy': (0, 1), 'offset': (1, -1),
+                 'ha': 'left', 'va': 'top'},
+    'bottom left': {'xy': (0, 0), 'offset': (1, 1),
+                    'ha': 'left', 'va': 'bottom'},
+}
+
+# Offset from the corner, in font-size units.
+BOX_GAP = 0.8
+
+
+def corner_box(ax, text, corner):
+    '''
+    Name a parameter in a box in one corner of a panel.
+
+    A quantity that is one number for a whole panel goes here rather
+    than on an axis, which is left to the variable it plots. Its edge
+    is drawn at the width of the frame and its gap from the corner is
+    set by the font size, both of which use_layout sets per page and
+    so are read here rather than stored.
+
+    Parameters
+    ----------
+    ax : matplotlib.axes.Axes
+        Panel to label.
+    text : str
+        Label text.
+    corner : {'top left', 'bottom left'}
+        Key of BOX_CORNERS.
+
+    Returns
+    -------
+    matplotlib.text.Annotation
+        The placed box.
+    '''
+    spec = dict(BOX_CORNERS[corner])
+    sx, sy = spec.pop('offset')
+    gap = BOX_GAP * plt.rcParams['font.size']
+    return ax.annotate(text, xycoords='axes fraction',
+                       textcoords='offset points',
+                       xytext=(sx * gap, sy * gap),
+                       bbox={'boxstyle': 'round,pad=0.4',
+                             'facecolor': 'white', 'edgecolor': '0.7',
+                             'linewidth': plt.rcParams['axes.linewidth']},
+                       **spec)
 
 
 def resolve(name):
@@ -428,7 +478,7 @@ def step_label(h):
     Returns
     -------
     str
-        Label such as '2^-9', or two significant figures otherwise.
+        Label such as '2^-9', or '1.23e-04' otherwise.
     '''
     k = np.log2(h)
     return f'2^{round(k):d}' if abs(k - round(k)) < 1e-9 else f'{h:.2e}'
@@ -533,23 +583,16 @@ def plot(record, panels, filename, layout='default'):
             ax.set_yscale('log')
             ax.set_ylim(*limits[key])
             if col == 0:
-                ax.set_ylabel(rf'Estimated $\|{key}_N - {key}(T)\|_2$')
+                ax.set_ylabel(f'Estimated {sector} error')
     for i, ax in enumerate(axes.flat):
         ax.set_title(f'({chr(ord("a") + i)})')
     for ax in axes[-1]:
         ax.set_xlabel(r'$\Delta t$')
-    # Final time, bottom left of each row's first panel. The box is
-    # opaque because EPS cannot store transparency.
+    # Final time, bottom left of each row's first panel.
     final_time = record.get('parameters', {}).get('T')
     if final_time is not None:
         for row in axes:
-            row[0].annotate(rf'$T = {final_time:.4g}$',
-                            xy=(0, 0), xycoords='axes fraction',
-                            xytext=(10, 10), textcoords='offset points',
-                            ha='left', va='bottom',
-                            bbox={'boxstyle': 'round,pad=0.4',
-                                  'facecolor': 'white', 'edgecolor': '0.7',
-                                  'linewidth': plt.rcParams['axes.linewidth']})
+            corner_box(row[0], rf'$t = {final_time:.4g}$', 'bottom left')
     # One legend under the figure, gathered from every panel.
     entries = {}
     for ax in axes.flat:

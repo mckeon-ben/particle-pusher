@@ -39,29 +39,29 @@ class DiscreteGradient(Pusher):
     The velocity update is obtained by fixed-point iteration at each
     time step.
 
+    Warnings
+    --------
+    Energy conservation is not guaranteed for time-dependent fields,
+    since the discrete gradient identity only holds when the potential
+    is time-independent.
+
     Notes
     -----
     - Second-order accurate in lab-time dt
     - Exactly conserves the single-particle Hamiltonian H = gamma*m + q*phi
       for static fields
     - Requires an explicit scalar potential phi
-
-    Warnings
-    --------
-    Energy conservation is not guaranteed for time-dependent fields,
-    since the discrete gradient identity only holds when the potential
-    is time-independent.
     '''
 
     def solve(self, t_span, N):
         '''
         Integrate the equations of motion over a given time interval.
 
-        Identical to :meth:`Pusher.solve`, except that a UserWarning is
-        emitted first if the field is time-dependent, since the
-        discrete gradient energy conservation identity holds only for
-        static fields. See :meth:`Pusher.solve` for parameters,
-        returns and raised exceptions.
+        Identical to Pusher.solve, except that a UserWarning is emitted
+        first if the field is time-dependent, since the discrete
+        gradient energy conservation identity holds only for static
+        fields. See Pusher.solve for parameters, returns and raised
+        exceptions.
 
         Warns
         -----

@@ -321,15 +321,15 @@ class HairerDiscreteGradient(Hairer):
     conservation for static fields. The velocity update is obtained
     implicitly via fixed-point iteration at each step.
 
+    Warnings
+    --------
+    Energy conservation is not guaranteed in time-dependent fields.
+
     Notes
     -----
     - Second-order accurate in proper-time dtau
     - Exactly conserves the Hamiltonian H = gamma*m + q*phi for static fields
     - Preserves the mass shell condition u^mu u_mu = -1 exactly
-
-    Warnings
-    --------
-    Energy conservation is not guaranteed in time-dependent fields.
     '''
 
     def solve(self, t_span, N):
@@ -337,11 +337,11 @@ class HairerDiscreteGradient(Hairer):
         Integrate the equations of motion over a given proper time
         interval.
 
-        Identical to :meth:`Hairer.solve`, except that a UserWarning is
-        emitted first if the field is time-dependent, since the
-        discrete gradient energy conservation identity holds only for
-        static fields. See :meth:`Hairer.solve` for parameters,
-        returns and raised exceptions.
+        Identical to Hairer.solve, except that a UserWarning is emitted
+        first if the field is time-dependent, since the discrete
+        gradient energy conservation identity holds only for static
+        fields. See Hairer.solve for parameters, returns and raised
+        exceptions.
 
         Warns
         -----
