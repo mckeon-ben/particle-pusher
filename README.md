@@ -278,8 +278,8 @@ particle_pushers/
         lapenta.py              Lapenta
         discrete_gradient.py    DiscreteGradient
     comoving_frame/
-        gordon.py               Gordon-Hafizi pushers, proper and lab time
-        hairer.py               Hairer-Lubich-Shi pushers
+        gordon.py               Gordon–Hafizi pushers, proper and lab time
+        hairer.py               Hairer–Lubich–Shi pushers
 examples/
     <test field>.py             seven simulation scripts
     plotting.py                 error estimates and figures

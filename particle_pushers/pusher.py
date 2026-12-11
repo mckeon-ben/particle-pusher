@@ -45,6 +45,8 @@ class Pusher(ABC):
         The electromagnetic field.
     q_over_m : float
         Charge-to-mass ratio of the particle.
+    name : str
+        How the method names itself in a message.
 
     Notes
     -----
@@ -66,6 +68,8 @@ class Pusher(ABC):
     >>> sim = Boris(particle, field)
     >>> t, x, u = sim.solve((0, 2 * np.pi), N=1000)
     '''
+
+    name = 'Pusher'
 
     def __init__(self, particle, field):
         if not isinstance(particle, Particle):

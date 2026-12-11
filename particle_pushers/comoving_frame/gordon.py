@@ -244,6 +244,8 @@ class GordonExact(Gordon):
     - Velocity update exact for uniform fields
     '''
 
+    name = 'Gordon–Hafizi (exact)'
+
     def _compute_time_operator(self, F, field_invariant, dtau):
         '''
         Exact time evolution operator via hyperbolic functions.
@@ -281,6 +283,8 @@ class GordonQuadratic(Gordon):
     - Unit determinant preserved by construction
     - Exact for null electromagnetic fields
     '''
+
+    name = 'Gordon–Hafizi (quadratic)'
 
     def _compute_time_operator(self, F, field_invariant, dtau):
         '''

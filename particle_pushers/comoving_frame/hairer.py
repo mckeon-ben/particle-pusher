@@ -286,6 +286,8 @@ class HairerExplicit(Hairer):
     - Volume-preserving in phase space
     '''
 
+    name = 'Hairer–Lubich–Shi explicit'
+
     def _step(self, x, u, dtau):
         '''
         Perform a single explicit Hairer-Lubich-Shi leapfrog step.
@@ -331,6 +333,8 @@ class HairerDiscreteGradient(Hairer):
     - Exactly conserves the Hamiltonian H = gamma*m + q*phi for static fields
     - Preserves the mass shell condition u^mu u_mu = -1 exactly
     '''
+
+    name = 'Hairer–Lubich–Shi discrete gradient'
 
     def solve(self, t_span, N):
         '''
@@ -447,8 +451,7 @@ class HairerDiscreteGradient(Hairer):
             u_new = fixed_point(func=iteration, x0=u, xtol=1e-12)
         except RuntimeError as e:
             raise RuntimeError(
-                'Hairer-Lubich-Shi discrete gradient solver failed to '
-                f'converge: {e}') from e
+                f'{self.name} solver failed to converge: {e}') from e
 
         x_new = x + u_new * dtau
         return x_new, u_new
@@ -478,6 +481,8 @@ class HairerVariational(Hairer):
     - Symplectic and volume-preserving in the 8D phase space, being
       derived from a discrete variational principle
     '''
+
+    name = 'Hairer–Lubich–Shi variational'
 
     def _compute_jacobian(self, x, t):
         '''
@@ -574,8 +579,7 @@ class HairerVariational(Hairer):
             u_new = fixed_point(func=iteration, x0=u, xtol=1e-12)
         except RuntimeError as e:
             raise RuntimeError(
-                'Hairer-Lubich-Shi variational solver failed to '
-                f'converge: {e}') from e
+                f'{self.name} solver failed to converge: {e}') from e
 
         x_new = x + u_new * dtau
         return x_new, u_new

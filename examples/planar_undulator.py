@@ -36,28 +36,19 @@ EXPERIMENT = 'Planar undulator'
 
 # Method sets, grouped by the state representation they carry, so the
 # spatial parts can be extracted consistently.
-LAB_FRAME_METHODS_O2 = {
-    'Boris': Boris,
-    'Vay': Vay,
-    'Higuera–Cary': Higuera,
-}
-GORDON_METHODS_O2 = {
-    'Gordon–Hafizi (quadratic)': GordonQuadraticLab,
-    'Gordon–Hafizi (exact)': GordonExactLab,
-}
+LAB_FRAME_METHODS_O2 = {m.name: m for m in (Boris,
+                                            Vay,
+                                            Higuera)}
+GORDON_METHODS_O2 = {m.name: m for m in (GordonQuadraticLab,
+                                         GordonExactLab)}
 
-# Fourth-order counterparts. The display names match the
-# second-order ones so the two columns of the figure line up;
-# the class name is stored in the data file to disambiguate.
-LAB_FRAME_METHODS_O4 = {
-    'Boris': BorisOrderFour,
-    'Vay': VayOrderFour,
-    'Higuera–Cary': HigueraOrderFour,
-}
-GORDON_METHODS_O4 = {
-    'Gordon–Hafizi (quadratic)': GordonQuadraticLabOrderFour,
-    'Gordon–Hafizi (exact)': GordonExactLabOrderFour,
-}
+# Fourth-order counterparts. The class name is stored in the data
+# file to tell them from the second-order sets.
+LAB_FRAME_METHODS_O4 = {m.name: m for m in (BorisOrderFour,
+                                            VayOrderFour,
+                                            HigueraOrderFour)}
+GORDON_METHODS_O4 = {m.name: m for m in (GordonQuadraticLabOrderFour,
+                                         GordonExactLabOrderFour)}
 
 # One entry per figure column: label, method sets, nominal order, step counts.
 FAMILIES = [

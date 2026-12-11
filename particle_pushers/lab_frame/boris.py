@@ -32,6 +32,8 @@ class Boris(Pusher):
     - Does not preserve the E x B drift condition E + v x B = 0 (Vay, 2008)
     '''
 
+    name = 'Boris'
+
     def _step(self, x, u, t_n, dt):
         '''
         Perform a single Boris leapfrog step.

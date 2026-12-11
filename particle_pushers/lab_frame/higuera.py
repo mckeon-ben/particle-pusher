@@ -37,6 +37,8 @@ class Higuera(Pusher):
     - Correctly captures the E x B drift velocity
     '''
 
+    name = 'Higuera–Cary'
+
     def _step(self, x, u, t_n, dt):
         '''
         Perform a single Higuera-Cary leapfrog step.

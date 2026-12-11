@@ -35,6 +35,8 @@ class Vay(Pusher):
     - Not volume-preserving in general
     '''
 
+    name = 'Vay'
+
     def _step(self, x, u, t_n, dt):
         '''
         Perform a single Vay leapfrog step.

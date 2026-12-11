@@ -53,6 +53,8 @@ class DiscreteGradient(Pusher):
     - Requires an explicit scalar potential phi
     '''
 
+    name = 'Discrete gradient'
+
     def solve(self, t_span, N):
         '''
         Integrate the equations of motion over a given time interval.
@@ -171,7 +173,7 @@ class DiscreteGradient(Pusher):
             u_new = fixed_point(func=iteration, x0=u, xtol=1e-12)
         except RuntimeError as e:
             raise RuntimeError(
-                f'Discrete gradient solver failed to converge: {e}'
+                f'{self.name} solver failed to converge: {e}'
             ) from e
 
         # Position update using average of old and new velocities.
